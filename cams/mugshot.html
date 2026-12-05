@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HysteriCam — MUGSHOT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #d9a05b url("assets/leopard.png") 0 0 / 420px 420px; color: #fff; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 8px 12px; --w: min(97vw, calc((100vh - 76px) * 16 / 9)); }
+  header { width: var(--w); display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+  header h1 { margin: 0; font: 44px/1 "Anton", sans-serif; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  header h1 span { color: #ff2f9c; }
+  header p { margin: 0; color: #fff; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+
+  .stage { position: relative; width: var(--w); aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #2a2730, 0 20px 50px rgba(0,0,0,.6); }
+  #c { width: 100%; height: 100%; display: block; }
+
+  /* 화면 전체가 사진 (가로 16:9) */
+  .frame { position: absolute; inset: 0; container-type: inline-size; pointer-events: none; }
+  .frame .ruler { position: absolute; left: 0; top: 0; bottom: 0; width: 5.2cqw; background: rgba(255,255,255,.88); border-right: .31cqw solid #e81ec4; }
+  .frame .ruler b { position: absolute; left: .42cqw; transform: translateY(-50%); font: 1.46cqw/1 "Anton", sans-serif; color: #b0007f; }
+  .frame .ruler i { position: absolute; right: 0; height: .16cqw; background: #e81ec4; width: 1.56cqw; margin-top: -.08cqw; }
+  .frame .ruler i.major { width: 4.38cqw; height: .21cqw; background: #b0007f; margin-top: -.1cqw; }
+  .frame .plate { position: absolute; left: 50%; bottom: 0; width: 40cqw; height: 11.4cqw; transform: translateX(-50%); background: linear-gradient(180deg, #ff5db8, #e81ec4); border: .35cqw solid #fff; border-bottom: 0; border-radius: 1.2cqw 1.2cqw 0 0; text-align: center; color: #fff; box-shadow: 0 -.4cqw 1.6cqw rgba(0,0,0,.3); }
+  .frame .plate::before { content: ""; position: absolute; left: 1.2cqw; right: 1.2cqw; top: .7cqw; height: .3cqw; background: repeating-linear-gradient(90deg, #ffe23a 0 1.1cqw, transparent 1.1cqw 2.2cqw); }
+  .plate .no { margin-top: 1.7cqw; font: 5.4cqw/1 "Anton", sans-serif; letter-spacing: .1cqw; white-space: nowrap; overflow: hidden; text-shadow: 0 .2cqw .4cqw rgba(0,0,0,.35); }
+  .plate .crime { margin-top: .6cqw; font: 1.5cqw/1.1 "Archivo Black", sans-serif; color: #ffe23a; padding: 0 1.5cqw; }
+  .plate .date { margin-top: .5cqw; font: 1.15cqw/1 "Archivo Black", sans-serif; }
+  .frame .stamp { position: absolute; right: 4cqw; top: 6cqw; width: 17cqw; height: 6.4cqw; transform: rotate(-12.6deg); border: .5cqw solid #e0001a; color: #e0001a; display: grid; place-items: center; font: 5cqw/1 "Anton", sans-serif; }
+
+  .hud { position: absolute; left: 16px; top: 14px; display: flex; gap: 8px; align-items: center; font: 700 13px "Inter"; letter-spacing: 1px; pointer-events: none; z-index: 2; }
+  .hud i { width: 10px; height: 10px; border-radius: 50%; background: #ff2d6f; box-shadow: 0 0 8px #ff2d6f; }
+  .count { position: absolute; inset: 0; display: grid; place-items: center; font: 320px/1 "Anton", sans-serif; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.5); pointer-events: none; opacity: 0; z-index: 4; }
+  .count.go { animation: pop .9s ease-out; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(1.8); } 15% { opacity: 1; transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(.9); } }
+  .whiteout { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 5; }
+  .whiteout.go { animation: wo .5s ease-out; }
+  @keyframes wo { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+  .start { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: rgba(0,0,0,.75); text-align: center; padding: 20px; z-index: 6; }
+  .start.hide { display: none; }
+  .start p { margin: 0; color: #c9c5d6; font-size: 15px; line-height: 1.6; }
+  button { font-family: inherit; cursor: pointer; border: 0; }
+  .big { font: 26px/1 "Anton", sans-serif; letter-spacing: 1px; padding: 16px 34px; color: #fff; background: #e0001a; box-shadow: 4px 4px 0 #fff; }
+  .big:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #fff; }
+
+  .bar { position: absolute; left: 18px; bottom: 16px; display: flex; gap: 12px; align-items: center; z-index: 3; }
+  .bar label { font-size: 13px; color: #fff; font-weight: 700; letter-spacing: 1px; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  .bar input { font: 600 16px "Inter"; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff; width: 150px; backdrop-filter: blur(6px); }
+  .snap { font: 600 15px/1 "Inter", sans-serif; letter-spacing: 4px; padding: 14px 36px; border-radius: 999px; color: #0b0a0d; background: #fff; }
+  .snap:disabled { opacity: .35; cursor: default; }
+  .crimebtn { font: 700 12px/1 "Inter"; letter-spacing: 1px; padding: 11px 14px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); backdrop-filter: blur(6px); }
+
+  #result { position: fixed; inset: 0; background: rgba(77,12,85,.85); display: none; align-items: center; justify-content: center; gap: 22px; padding: 20px; z-index: 10; }
+  #result.show { display: flex; }
+  #result img { max-height: 80vh; max-width: 70vw; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+  #result .acts { display: flex; flex-direction: column; gap: 14px; }
+  #result a { text-align: center; text-decoration: none; }
+  @media (max-width: 760px) { #result { flex-direction: column; } #result img { max-width: 92vw; max-height: 70vh; } }
+</style>
+<link rel="stylesheet" href="shared.css" />
+<script src="shared.js"></script>
+<script src="assets/mug_bg/wall.js"></script>
+<style>/* 이름표: A 검정 글자판 */
+.frame .plate { background: #141214 !important; border: .45cqw solid #f4f0f2 !important; border-bottom: 0 !important; border-radius: .6cqw .6cqw 0 0 !important;
+  background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 .35cqw, transparent .35cqw .9cqw) !important; box-shadow: 0 -.3cqw 1.4cqw rgba(0,0,0,.45) !important; }
+.frame .plate::before { display: none; }
+.plate .no { font: 800 3.7cqw/1 "Inter", "Helvetica Neue", Arial, sans-serif !important; letter-spacing: .3cqw !important; color: #f7f3f5 !important; text-shadow: none !important; margin-top: 2.2cqw !important; }
+.plate .crime { font: 700 1.45cqw/1.1 "Inter", "Helvetica Neue", Arial, sans-serif !important; color: #ff8fd0 !important; letter-spacing: .3cqw; margin-top: 1cqw !important; }
+.plate .date { font: 600 1.05cqw/1 "Inter", "Helvetica Neue", Arial, sans-serif !important; color: #bdb5ba; letter-spacing: .25cqw; }
+</style>
+</head>
+<body>
+<header><h1>HYSTERI<span>CAM</span> · MUGSHOT</h1><p>look straight. don't smile. (smile.)</p></header>
+
+<div class="stage">
+  <canvas id="c" width="1280" height="720"></canvas>
+  <div class="frame">
+    <div class="ruler"><i class="major" style="top:2.00%"></i><i class="" style="top:4.40%"></i><i class="" style="top:6.80%"></i><i class="" style="top:9.20%"></i><i class="" style="top:11.60%"></i><i class="major" style="top:14.00%"></i><i class="" style="top:16.40%"></i><i class="" style="top:18.80%"></i><i class="" style="top:21.20%"></i><i class="" style="top:23.60%"></i><i class="major" style="top:26.00%"></i><i class="" style="top:28.40%"></i><i class="" style="top:30.80%"></i><i class="" style="top:33.20%"></i><i class="" style="top:35.60%"></i><i class="major" style="top:38.00%"></i><i class="" style="top:40.40%"></i><i class="" style="top:42.80%"></i><i class="" style="top:45.20%"></i><i class="" style="top:47.60%"></i><i class="major" style="top:50.00%"></i><i class="" style="top:52.40%"></i><i class="" style="top:54.80%"></i><i class="" style="top:57.20%"></i><i class="" style="top:59.60%"></i><i class="major" style="top:62.00%"></i><i class="" style="top:64.40%"></i><i class="" style="top:66.80%"></i><i class="" style="top:69.20%"></i><i class="" style="top:71.60%"></i><i class="major" style="top:74.00%"></i><i class="" style="top:76.40%"></i><i class="" style="top:78.80%"></i><i class="" style="top:81.20%"></i><i class="" style="top:83.60%"></i><i class="major" style="top:86.00%"></i><i class="" style="top:88.40%"></i><i class="" style="top:90.80%"></i><i class="" style="top:93.20%"></i><i class="" style="top:95.60%"></i><i class="major" style="top:98.00%"></i><b style="top:-0.60%">6'8"</b><b style="top:0.33%">6'8"</b><b style="top:12.33%">6'4"</b><b style="top:24.33%">6'0"</b><b style="top:36.33%">5'8"</b><b style="top:48.33%">5'4"</b><b style="top:60.33%">5'0"</b><b style="top:72.33%">4'8"</b><b style="top:84.33%">4'4"</b><b style="top:96.33%">4'0"</b></div>
+    <div class="plate"><div class="no" id="plateNo">SHAWTY #0001</div><div class="crime" id="plateCrime">CRIME: TOO HOT</div><div class="date" id="plateDate"></div></div>
+  </div>
+  <div class="hud"><i></i>BOOKING</div>
+  <div class="count" id="count">3</div>
+  <div class="whiteout" id="wo"></div>
+  <div class="start" id="start">
+    <button class="big" id="camBtn">TURN ON CAM ✦</button>
+    <p>stand in the pink lines, look straight at the camera.<br>you're being booked.</p>
+  </div>
+  <div class="bar">
+    <label for="nick">NAME</label><input id="nick" name="hc-nick" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" maxlength="12" placeholder="Lola" />
+    <button class="crimebtn" id="crimeBtn">CRIME ↻</button>
+    <button class="snap" id="snapBtn" disabled>SNAP</button>
+  </div>
+</div>
+
+<div id="result">
+  <img id="resultImg" alt="mugshot" />
+  <div class="acts">
+    <a class="big" id="saveBtn" download="hystericam-mugshot.png">SAVE ↓</a>
+    <button class="big" id="againBtn" style="background:#111">AGAIN ↺</button>
+  </div>
+</div>
+
+<script type="module">
+const VER = '0.10.14';
+const W = 1280, H = 720, $ = id => document.getElementById(id);
+const cv = $('c'), ctx = cv.getContext('2d'), params = new URLSearchParams(location.search);
+const video = document.createElement('video'); video.playsInline = true; video.muted = true;
+let camOn = false, busy = false, crime = 0, num = 1 + Math.floor(Math.random() * 9998);
+const CRIMES = ['TOO HOT', 'STOLE A HEART', 'RHINESTONE THEFT', 'DISTURBING THE PEACE (LOUDLY FABULOUS)', 'ILLEGAL AMOUNT OF GLITTER', 'LEFT HIM ON READ'];
+const pad = n => String(n).padStart(4, '0');
+function plate() {
+  const n = ($('nick').value.trim() || 'SHAWTY').toUpperCase();
+  $('plateNo').textContent = `${n} #${pad(num)}`; $('plateCrime').textContent = 'CRIME: ' + CRIMES[crime];
+  $('plateDate').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() + '  •  HYSTERICAM PD';
+}
+$('nick').addEventListener('input', plate);
+$('crimeBtn').addEventListener('click', () => { crime = (crime + 1) % CRIMES.length; plate(); });
+plate();
+
+// ---------- 누끼 (배경 지우고 핑크 머그샷 벽 깔기) ----------
+let seg = null, segFail = false, lastT = -1, lastMask = null, flip = null;
+const person = document.createElement('canvas'), pg = person.getContext('2d');
+const maskC = document.createElement('canvas'), mg = maskC.getContext('2d');
+const wall = new Image(); wall.src = window.MUG_WALL || 'assets/mug_bg/bg1_cinderblock.png'; // 핑크 시멘트 블록 벽 (코덱스 시안 1)
+function backdrop(g) {
+  if (wall.complete && wall.naturalWidth) { const sc = Math.max(W / wall.naturalWidth, H / wall.naturalHeight), w = wall.naturalWidth * sc, h = wall.naturalHeight * sc; g.drawImage(wall, (W - w) / 2, (H - h) / 2, w, h);
+    g.fillStyle = 'rgba(255,255,255,.7)'; for (let k = 0; k <= 8; k++) g.fillRect(0, H * (0.02 + 0.12 * k) - 2, W, 4); // 키 눈금 가로선 (왼쪽 자 큰 눈금과 같은 높이)
+    return; }
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#ff9fd6'); bg.addColorStop(1, '#ff6fba'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+}
+async function loadSeg() {
+  try {
+    const { FilesetResolver, ImageSegmenter } = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VER}/vision_bundle.mjs`);
+    const fs = await FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VER}/wasm`);
+    const make = d => ImageSegmenter.createFromOptions(fs, { runningMode: 'VIDEO', outputConfidenceMasks: true, outputCategoryMask: false,
+      baseOptions: { delegate: d, modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite' } });
+    try { seg = await make('GPU'); } catch (e) { seg = await make('CPU'); }
+    console.log('[mug] segmenter ready');
+  } catch (e) { console.error('[mug] segmenter failed', e); segFail = true; }
+}
+function cutout(v, dx, dy, dw, dh) {
+  const ms = lastMask.confidenceMasks; if (!ms || !ms.length) return;
+  const m = ms[ms.length > 1 ? 1 : 0], mw = m.width, mh = m.height, a = m.getAsFloat32Array();
+  { // 매 프레임: 화면 위쪽·양옆 가장자리가 '사람'으로 잡히면 사람/배경이 뒤집힌 것
+    let e = 0, n = 0; for (let x = 0; x < mw; x += 8) { e += a[x]; n++; } for (let y = 0; y < mh * .5; y += 8) { e += a[y * mw] + a[y * mw + mw - 1]; n += 2; }
+    const edge = e / n; if (edge > .65) flip = true; else if (edge < .35) flip = false; else if (flip === null) flip = false;
+  }
+  if (maskC.width !== mw) { maskC.width = mw; maskC.height = mh; }
+  const id = mg.createImageData(mw, mh);
+  for (let i = 0; i < a.length; i++) { const v = flip ? 1 - a[i] : a[i]; id.data[i * 4 + 3] = Math.max(0, Math.min(255, (v - .35) * 255 / .3)); }
+  mg.putImageData(id, 0, 0);
+  if (person.width !== W) { person.width = W; person.height = H; }
+  pg.globalCompositeOperation = 'source-over'; pg.clearRect(0, 0, W, H);
+  pg.drawImage(v, dx, dy, dw, dh);
+  pg.globalCompositeOperation = 'destination-in'; pg.filter = 'blur(1.5px)'; pg.drawImage(maskC, dx, dy, dw, dh); pg.filter = 'none';
+  ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); ctx.drawImage(person, 0, 0); ctx.restore();
+}
+
+function draw() {
+  if ($('result').classList.contains('show')) return requestAnimationFrame(draw); // 결과 화면 중엔 뒤 화면 정지
+  if (camOn && video.readyState >= 2) {
+    const w = video.videoWidth || W, h = video.videoHeight || H, sc = Math.max(W / w, H / h);
+    const dx = (W - w * sc) / 2, dy = (H - h * sc) / 2;
+    if (seg || !segFail) {
+      backdrop(ctx);
+      if (!seg) { ctx.fillStyle = '#fff'; ctx.font = '40px "Anton"'; ctx.textAlign = 'center'; ctx.fillText('LOADING…', W / 2, H / 2); }
+      else {
+      try { const now = performance.now(); if (video.currentTime !== lastT) { lastT = video.currentTime; lastMask = seg.segmentForVideo(video, now); } } catch (e) {}
+      if (lastMask) cutout(video, dx, dy, w * sc, h * sc); }
+    } else {
+      ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); ctx.drawImage(video, dx, dy, w * sc, h * sc); ctx.restore();
+    }
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#b5a9b8'); g.addColorStop(1, '#8f8493'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#c9a28a'; ctx.beginPath(); ctx.ellipse(W / 2, H * 0.42, 130, 175, 0, 0, 7); ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+let photoImg = null;
+async function startCam() {
+  try {
+    if (params.get('photo') && !photoImg) { photoImg = new Image(); photoImg.src = params.get('photo'); await photoImg.decode(); }
+    const stream = params.has('fakecam') ? fakeStream() : await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }, audio: false });
+    video.srcObject = stream; await video.play(); camOn = true;
+    $('start').classList.add('hide'); $('snapBtn').disabled = false; loadSeg();
+  } catch (e) { $('start').querySelector('p').textContent = 'couldn’t open your cam. allow camera access and try again.'; }
+}
+$('camBtn').addEventListener('click', startCam);
+function fakeStream() { const f = document.createElement('canvas'); f.width = 1280; f.height = 720; const g = f.getContext('2d');
+  const im = photoImg; // 시험용: ?photo=사진.png 를 카메라처럼 사용
+  (function t() { g.fillStyle = '#9a8f9d'; g.fillRect(0, 0, 1280, 720);
+    if (im && im.complete && im.naturalWidth) { const sc = 720 / im.naturalHeight; g.save(); g.translate(1280, 0); g.scale(-1, 1); g.drawImage(im, (1280 - im.naturalWidth * sc) / 2, 0, im.naturalWidth * sc, im.naturalHeight * sc); g.restore(); }
+    else { g.fillStyle = '#c9a28a'; g.beginPath(); g.ellipse(640, 330, 150, 200, 0, 0, 7); g.fill(); }
+    requestAnimationFrame(t); })(); return f.captureStream(30); }
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function snap() {
+  if (busy || !camOn) return; busy = true; $('snapBtn').disabled = true;
+  $('wo').classList.remove('go'); void $('wo').offsetWidth; $('wo').classList.add('go');
+  await sleep(120);
+  const url = await compose();
+  $('resultImg').src = url; $('saveBtn').href = url; $('result').classList.add('show');
+  num = 1 + Math.floor(Math.random() * 9998); plate();
+  busy = false; $('snapBtn').disabled = false;
+}
+$('snapBtn').addEventListener('click', snap);
+$('againBtn').addEventListener('click', () => $('result').classList.remove('show'));
+
+// ---------- 결과 이미지 (1080x1440) ----------
+async function compose() {
+  try { await Promise.all([document.fonts.load('100px "Anton"'), document.fonts.load('100px "Archivo Black"')]); } catch (e) {}
+  const CW = 1920, CH = 1080, c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d');
+  const name = ($('nick').value.trim() || 'SHAWTY').toUpperCase();
+  g.drawImage(cv, 0, 0, CW, CH); // 1) 핑크 벽 + 누끼 딴 사람 (화면 전체)
+  // 2) 키 눈금자 (왼쪽)
+  g.fillStyle = 'rgba(255,255,255,.88)'; g.fillRect(0, 0, 100, CH); g.fillStyle = '#e81ec4'; g.fillRect(100, 0, 6, CH);
+  g.textAlign = 'left'; g.textBaseline = 'middle';
+  const labs = ['6\'8"', '6\'4"', '6\'0"', '5\'8"', '5\'4"', '5\'0"', '4\'8"', '4\'4"', '4\'0"'];
+  for (let i = 0; i <= 40; i++) { const y = CH * (0.02 + i / 40 * 0.96), big = i % 5 === 0;
+    g.fillStyle = big ? '#b0007f' : '#e81ec4'; g.fillRect(big ? 16 : 70, y - 2, big ? 84 : 30, big ? 4 : 3);
+    if (big) { g.font = '28px "Anton"'; g.fillStyle = '#b0007f'; g.fillText(labs[i / 5], 8, y - 18); } }
+  // 3) 하단 가운데 번호판 (검정 글자판)
+  const IF = '"Inter", "Helvetica Neue", Arial, sans-serif';
+  try { await Promise.all(['800 80px Inter', '700 30px Inter', '600 22px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
+  const PW = 760, PH = 215, PX = (CW - PW) / 2, PY = CH - PH;
+  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 26; g.shadowOffsetY = -6;
+  g.fillStyle = '#141214'; g.fillRect(PX, PY, PW, PH + 10);
+  g.shadowBlur = 0; g.shadowOffsetY = 0;
+  g.fillStyle = 'rgba(255,255,255,.05)'; for (let y = PY + 6; y < CH; y += 13) g.fillRect(PX, y, PW, 5); // 글자판 홈
+  g.strokeStyle = '#f4f0f2'; g.lineWidth = 9; g.strokeRect(PX, PY, PW, PH + 20);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  const no = `${name}  #${pad(num)}`; let nf = 84; g.letterSpacing = '6px'; g.font = `800 ${nf}px ${IF}`; while (g.measureText(no).width > PW - 70 && nf > 36) { nf -= 4; g.font = `800 ${nf}px ${IF}`; }
+  g.fillStyle = '#f7f3f5'; g.fillText(no, CW / 2, PY + 40 + nf * 0.78);
+  const cr = 'CRIME: ' + CRIMES[crime]; let cf = 30; g.letterSpacing = '6px'; g.font = `700 ${cf}px ${IF}`; while (g.measureText(cr).width > PW - 60 && cf > 16) { cf -= 2; g.font = `700 ${cf}px ${IF}`; }
+  g.fillStyle = '#ff8fd0'; g.fillText(cr, CW / 2, CH - 56);
+  const d = new Date(); g.letterSpacing = '5px'; g.font = `600 21px ${IF}`; g.fillStyle = '#bdb5ba'; g.fillText(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() + '  •  HYSTERICAM PD', CW / 2, CH - 22);
+  g.letterSpacing = '0px';
+  return c.toDataURL('image/png');
+}
+if (params.has('autosnap')) startCam().then(() => setTimeout(snap, 500));
+if (params.has('autostart')) startCam();
+</script>
+</body>
+</html>

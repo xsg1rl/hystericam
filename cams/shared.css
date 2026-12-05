@@ -1,0 +1,26 @@
+/* 세 캠 공통: 버튼·글씨·카운트다운·결과 사진 (HysteriCam) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@200;300;500;600;700;800&display=swap");
+.big { font: 800 24px/1 "Inter", "Helvetica Neue", Arial, sans-serif !important; letter-spacing: 3px !important; padding: 16px 36px !important; border-radius: 16px !important; color: #fff !important;
+  background: linear-gradient(180deg, #2b2b2b, #050505 55%, #1a1a1a) !important;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 5px #ff4fb0, 0 6px 12px rgba(80,0,70,.4), inset 0 1px 0 rgba(255,255,255,.3) !important; text-shadow: 0 0 8px #ff4fb0 !important; }
+.big:active { transform: translateY(2px) !important; }
+.big:disabled { opacity: .5; }
+body, button, input, .start p, .hud, .bar, .count { font-family: "Inter", "Helvetica Neue", Arial, sans-serif !important; }
+.start p { font-weight: 500 !important; text-shadow: 0 1px 4px rgba(0,0,0,.6) !important; }
+#result img { border-radius: 0 !important; box-shadow: none !important; }
+
+.hc-cd { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 7; color: #fff;
+  font: 200 200px/1 "Inter", "Helvetica Neue", Arial, sans-serif; text-shadow: 0 4px 24px rgba(0,0,0,.45); opacity: 0; }
+.hc-cd.go { animation: hcpop .7s ease-out; }
+@keyframes hcpop { 0% { opacity: 0; transform: scale(1.4); } 20% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(.92); } }
+
+/* 홈 화면 안에 들어갈 때 (?embed) */
+html.embed, html.embed body { height: 100%; overflow: hidden; }
+html.embed body { padding: 0 !important; min-height: 0 !important; background: #000 !important; justify-content: center; --w: 100vw; }
+html.embed header, html.embed .foot, html.embed .bar .snap { display: none !important; }
+html.embed .frame { margin: 0; padding: 0; border-radius: 0; box-shadow: none; background: none; width: 100vw; }
+html.embed .stage { border-radius: 0 !important; box-shadow: none !important; max-height: 100vh; }
+
+/* 캠 켜기 전 대기화면: 세 캠 모두 어두운 핑크 */
+.start { background: radial-gradient(ellipse 70% 70% at 50% 45%, #8c165f, #4d0833 80%) !important; }
+.start p { color: #ffd6ec !important; }

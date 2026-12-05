@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>✦ GLITTER KISS ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;700&family=Sniglet:wght@800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 0 12px 14px; overflow-x: hidden;
+    font-family: "Fredoka", "Apple SD Gothic Neo", sans-serif; color: #fff;
+    --w: min(94vw, calc((100vh - 190px) * 16 / 9));
+    background: #d9a05b url("assets/leopard.png") 0 0 / 420px 420px; }
+  header { position: relative; z-index: 1; text-align: center; padding-top: 12px; }
+  .titlerow { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .lips { width: 84px; height: auto; transform: rotate(-12deg); filter: drop-shadow(0 3px 5px rgba(80,0,70,.45)); }
+  .word { font: 76px/1 "Bagel Fat One", sans-serif; letter-spacing: 1px;
+    background: linear-gradient(180deg, #fff 0%, #ffd0ee 28%, #ff3fa4 52%, #a2178a 100%); -webkit-background-clip: text; color: transparent;
+    -webkit-text-stroke: 3px #3b0a3d; paint-order: stroke fill;
+    filter: drop-shadow(3px 3px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(0 0 14px rgba(255,255,255,.9)) drop-shadow(0 6px 8px rgba(80,0,70,.5)); }
+  .tag { margin-top: 4px; font: 800 18px "Sniglet"; color: #fff; text-shadow: 2px 2px 0 #a2178a, 0 0 10px #ff4fb0; letter-spacing: 1px; }
+
+  /* 스톤 박힌 프레임 */
+  .frame { position: relative; z-index: 1; margin-top: 16px; padding: 10px; border-radius: 22px; width: calc(var(--w) + 20px);
+    background: radial-gradient(circle at 40% 35%, #fff 0 2px, #ffe2f4 3px, #ff4fb0 4.5px, #8a0a55 6px, transparent 6.5px) 0 0 / 16px 16px, #ff4fb0;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ff4fb0, 0 10px 24px rgba(80,0,70,.45); }
+  .stage { position: relative; width: var(--w); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+    background: radial-gradient(ellipse 50% 40% at 50% 10%, #e04fbf, transparent 70%), linear-gradient(180deg, #8d1f86, #4d0c55);
+    box-shadow: inset 0 0 70px rgba(0,0,0,.4); }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+  /* HUD */
+  .hud { position: absolute; left: 14px; top: 12px; display: flex; gap: 10px; align-items: center; pointer-events: none; font: 700 14px "Fredoka"; letter-spacing: 1px; text-shadow: 0 1px 4px rgba(60,0,60,.8); }
+  .hud .rec { display: flex; align-items: center; gap: 6px; } .hud .rec i { width: 10px; height: 10px; border-radius: 50%; background: #ff2f9c; box-shadow: 0 0 8px #ff2f9c; }
+  .meter { position: relative; width: 200px; height: 12px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; box-shadow: 0 0 0 2px #fff; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #fff, #ff9ad6, #ff2f9c); box-shadow: 0 0 10px rgba(255,179,220,.9); transition: width .12s linear; }
+  .count { position: absolute; right: 16px; top: 10px; pointer-events: none; font: 28px/1 "Bagel Fat One"; -webkit-text-stroke: 2px #8d1f86; paint-order: stroke fill; color: #fff; filter: drop-shadow(2px 2px 0 #8d1f86); }
+  .shout { position: absolute; pointer-events: none; font: 38px/1 "Bagel Fat One"; -webkit-text-stroke: 2px #8d1f86; paint-order: stroke fill; color: #fff; text-shadow: 0 0 18px #ff4fb0; white-space: nowrap; animation: shout 1s ease-out forwards; }
+  @keyframes shout { 0% { opacity: 0; transform: translate(-50%, 0) scale(.5) rotate(var(--r)); } 20% { opacity: 1; transform: translate(-50%, -30px) scale(1.2) rotate(var(--r)); } 100% { opacity: 0; transform: translate(-50%, -90px) scale(1) rotate(var(--r)); } }
+
+  /* 시작 화면 */
+  .start { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; text-align: center; padding: 20px;
+    background: rgba(77,12,85,.78); }
+  .start.hide { display: none; }
+  .start p { margin: 0; color: #ffd6f0; font: 800 16px/1.6 "Sniglet"; text-shadow: 2px 2px 0 #4a0a4f; }
+  button { font-family: inherit; cursor: pointer; border: 0; }
+  .big { font: 26px/1 "Bagel Fat One"; letter-spacing: 1px; padding: 16px 36px; border-radius: 16px; color: #fff; background: linear-gradient(180deg, #2b2b2b, #050505 55%, #1a1a1a);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #ff4fb0, 0 6px 12px rgba(80,0,70,.4), inset 0 1px 0 rgba(255,255,255,.3); text-shadow: 0 0 8px #ff4fb0; }
+  .big:active { transform: translateY(2px); }
+  .big:disabled { opacity: .5; cursor: default; }
+  .foot { position: relative; z-index: 1; margin-top: 14px; display: flex; gap: 12px; align-items: center; }
+  .snap { font: 700 15px "Fredoka"; letter-spacing: 3px; padding: 14px 40px; border-radius: 999px; color: #0b0a0d; background: #fff; transition: box-shadow .2s, transform .1s; }
+  .snap:hover:not(:disabled) { box-shadow: 0 0 0 4px rgba(255,179,220,.5), 0 0 22px rgba(255,79,163,.7); }
+  .snap:active:not(:disabled) { transform: scale(.97); }
+  .snap:disabled { opacity: .45; cursor: default; }
+  .icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.4); color: #cfcbd8; box-shadow: inset 0 0 0 1px #3a3644; }
+  .icon:hover { color: #fff; box-shadow: inset 0 0 0 1px #6a6576; }
+  .icon svg { width: 18px; height: 18px; } .icon .off { display: none; } .icon.muted .on { display: none; } .icon.muted .off { display: block; }
+
+  #result { position: fixed; inset: 0; background: rgba(77,12,85,.85); display: none; align-items: center; justify-content: center; gap: 22px; padding: 20px; z-index: 10; }
+  #result.show { display: flex; }
+  #result img { max-height: 92vh; max-width: 62vw; border-radius: 14px; box-shadow: 0 0 0 4px #fff, 0 0 0 8px #ff4fb0, 0 10px 40px rgba(0,0,0,.6); }
+  #result .acts { display: flex; flex-direction: column; gap: 14px; }
+  #result a { text-align: center; text-decoration: none; }
+  @media (max-width: 760px) { .word { font-size: 46px; } .lips { width: 54px; } #result { flex-direction: column; } #result img { max-width: 92vw; max-height: 70vh; } .meter { width: 110px; } }
+</style>
+<link rel="stylesheet" href="shared.css" />
+<script src="shared.js"></script>
+</head>
+<body>
+<header>
+  <div class="titlerow">
+    <div class="word">GLITTER KISS</div>
+    <img class="lips" src="assets/kiss_mark.png" alt="" />
+  </div>
+  <div class="tag">pucker up. glitter comes out.</div>
+</header>
+
+<div class="frame"><div class="stage" id="stage">
+  <canvas id="c"></canvas>
+  <div class="hud"><span class="rec"><i></i>KISS CAM</span><span class="meter"><i id="meter"></i></span></div>
+  <div class="count" id="count">💋 0</div>
+  <div class="start" id="start">
+    <button class="big" id="go">TURN ON CAM ✦</button>
+    <p>face the cam and blow a kiss.<br>pink &amp; white glitter pours out of your mouth.<br><span id="msg"></span></p>
+  </div>
+</div></div>
+
+<div class="foot">
+  <button class="snap" id="snapBtn" disabled>SNAP</button>
+</div>
+
+<div id="result">
+  <img id="resultImg" alt="glitter kiss" />
+  <div class="acts">
+    <a class="big" id="saveBtn" download="glitter-kiss.png">SAVE ↓</a>
+    <button class="big" id="againBtn">AGAIN ↺</button>
+  </div>
+</div>
+
+<script type="module">
+const VER = '0.10.14';
+const $ = id => document.getElementById(id);
+const cv = $('c'), ctx = cv.getContext('2d'), stage = $('stage');
+const video = document.createElement('video');
+video.playsInline = true; video.muted = true;
+
+let W = 0, H = 0, dpr = 1;
+function resize() {
+  dpr = 1;
+  W = stage.clientWidth; H = stage.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+new ResizeObserver(resize).observe(stage); resize();
+
+
+// ---------- 글리터 ----------
+const COLORS = ['#ffffff', '#fff5fb', '#ffd1ec', '#ff9ad5', '#ff6fb8', '#ffc2e6', '#ffffff'];
+let parts = [];
+const MAX = 1200;
+function spawn(x, y, scale, power) {
+  const n = Math.round(22 * power) + 6;
+  for (let i = 0; i < n && parts.length < MAX; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = (0.7 + Math.random() * 2) * scale * (0.5 + power * .2);
+    parts.push({
+      x: x + (Math.random() - .5) * 10 * scale, y: y + (Math.random() - .5) * 6 * scale,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * .6 + .3 * scale,
+      g: .012 * scale, drag: .97,
+      size: (2.5 + Math.random() * 5) * scale,
+      life: 0, max: 170 + Math.random() * 130,
+      rot: Math.random() * 6.28, vr: (Math.random() - .5) * .1,
+      shape: Math.random() < .45 ? 'star' : Math.random() < .5 ? 'dia' : 'dot',
+      c: COLORS[(Math.random() * COLORS.length) | 0],
+      tw: Math.random() * 6.28,
+    });
+  }
+}
+// 모양별 스프라이트를 미리 그려두고 복사만 한다 (shadowBlur를 매번 쓰면 매우 느림)
+const SPR = {};
+function sprite(shape, c) {
+  const k = shape + c; if (SPR[k]) return SPR[k];
+  const z = 48, o = document.createElement('canvas'); o.width = o.height = z * 2;
+  const x = o.getContext('2d'); x.translate(z, z);
+  const g = x.createRadialGradient(0, 0, 0, 0, 0, z);
+  g.addColorStop(0, 'rgba(255,170,220,.5)'); g.addColorStop(1, 'rgba(255,170,220,0)');
+  x.fillStyle = g; x.fillRect(-z, -z, z * 2, z * 2);
+  x.fillStyle = c; x.beginPath(); const s = z * .45;
+  if (shape === 'dot') x.arc(0, 0, s * .5, 0, 6.28);
+  else if (shape === 'dia') { x.moveTo(0, -s); x.lineTo(s * .6, 0); x.lineTo(0, s); x.lineTo(-s * .6, 0); x.closePath(); }
+  else { for (let i = 0; i < 8; i++) { const r = i % 2 ? s * .22 : s; const a = i * Math.PI / 4; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); }
+  x.fill(); return SPR[k] = o;
+}
+function drawPart(p) {
+  const a = (1 - p.life / p.max) * (0.55 + 0.45 * Math.sin(p.tw + p.life * .4));
+  if (a <= 0.02) return;
+  const sc = p.size / (48 * .45), c = Math.cos(p.rot) * sc, sn = Math.sin(p.rot) * sc;
+  ctx.globalAlpha = Math.min(1, a);
+  ctx.setTransform(c * dpr, sn * dpr, -sn * dpr, c * dpr, p.x * dpr, p.y * dpr);
+  ctx.drawImage(sprite(p.shape, p.c), -48, -48);
+}
+
+// ---------- 좌표 (거울 + cover) ----------
+function mapPt(lm) {
+  const vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
+  const s = Math.max(W / vw, H / vh);
+  const ox = (W - vw * s) / 2, oy = (H - vh * s) / 2;
+  return { x: W - (lm.x * vw * s + ox), y: lm.y * vh * s + oy };
+}
+function drawVideo() {
+  const vw = video.videoWidth, vh = video.videoHeight;
+  if (!vw) return;
+  const s = Math.max(W / vw, H / vh);
+  ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1);
+  ctx.drawImage(video, (W - vw * s) / 2, (H - vh * s) / 2, vw * s, vh * s);
+  ctx.restore();
+}
+// 카메라가 없을 때 배경: 반짝이는 점
+function drawIdle() {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#8d1f86'); g.addColorStop(1, '#4d0c55');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+// ---------- 인식 ----------
+let hold = 0, lastBurst = 0, faceLM = null, mouth = null, pucker = 0, kissing = false, lastT = -1, glow = 0, kisses = 0, frame = 0;
+async function loadModel() {
+  const { FilesetResolver, FaceLandmarker } = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VER}/vision_bundle.mjs`);
+  const fs = await FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VER}/wasm`);
+  const make = delegate => FaceLandmarker.createFromOptions(fs, {
+    runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true,
+    baseOptions: { delegate, modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task' },
+  });
+  try { faceLM = await make('GPU'); } catch (e) { faceLM = await make('CPU'); }
+}
+function detect() {
+  if (!faceLM || video.readyState < 2 || video.currentTime === lastT) return;
+  lastT = video.currentTime;
+  const r = faceLM.detectForVideo(video, performance.now());
+  if (!r.faceLandmarks.length) { mouth = null; pucker = 0; kissing = false; return; }
+  const lm = r.faceLandmarks[0];
+  const bs = Object.fromEntries(r.faceBlendshapes[0].categories.map(c => [c.categoryName, c.score]));
+  const target = Math.max(0, bs.mouthPucker - 0.5 * (bs.mouthSmileLeft + bs.mouthSmileRight) - 0.3 * bs.jawOpen);
+  pucker += (target - pucker) * 0.6;
+  const m = mapPt({ x: (lm[13].x + lm[14].x) / 2, y: (lm[13].y + lm[14].y) / 2 });
+  const eL = mapPt(lm[33]), eR = mapPt(lm[263]);
+  mouth = { x: m.x, y: m.y, face: Math.hypot(eL.x - eR.x, eL.y - eR.y) };
+  hold = pucker > 0.85 ? hold + 1 : 0;
+  const on = kissing ? pucker > 0.6 : (hold >= 5 && performance.now() - lastBurst > 900);
+  if (on && !kissing) { lastBurst = performance.now(); burst(); }
+  kissing = on;
+}
+const WORDS = ['MWAH!', 'MWAH ✦', 'KISS ✦', 'SPARKLE!', 'MUAH~'];
+function shout(x, y) {
+  const el = document.createElement('div');
+  el.className = 'shout'; el.textContent = WORDS[(Math.random() * WORDS.length) | 0];
+  el.style.left = x + 'px'; el.style.top = (y - 60) + 'px'; el.style.setProperty('--r', ((Math.random() - .5) * 20) + 'deg');
+  stage.appendChild(el); setTimeout(() => el.remove(), 1100);
+}
+function burst(px, py, sc) {
+  const x = px ?? mouth?.x, y = py ?? mouth?.y, s = sc ?? (mouth ? mouth.face / 160 : 1);
+  if (x == null) return;
+  glow = 1; glowAt = { x, y }; spawn(x, y, s, 7);
+  kisses++; $('count').textContent = '💋 ' + kisses;
+}
+let glowAt = { x: 0, y: 0 };
+// 수동 키스: 스페이스바 누르면 입(못 찾으면 화면 가운데 아래)에서 반짝이
+window.__hcSpace = () => { if ($('result').classList.contains('show')) return; burst(mouth?.x ?? W * .5, mouth?.y ?? H * .62, mouth ? mouth.face / 160 : 1); };
+addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); window.__hcSpace(); } });
+
+// ---------- 루프 ----------
+function loop() {
+  if ($('result').classList.contains('show')) { requestAnimationFrame(loop); return; } // 결과 화면 중엔 뒤 화면 정지
+  frame++;
+  detect();
+  if (video.videoWidth) drawVideo(); else drawIdle();
+  glow *= 0.9;
+  if (glow > .02) {
+    const g = ctx.createRadialGradient(glowAt.x, glowAt.y, 0, glowAt.x, glowAt.y, 260);
+    g.addColorStop(0, `rgba(255,170,220,${.55 * glow})`); g.addColorStop(1, 'rgba(255,170,220,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.globalCompositeOperation = 'lighter';
+  for (const p of parts) { p.vx *= p.drag; p.vy = p.vy * p.drag + p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++; drawPart(p); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  parts = parts.filter(p => p.life < p.max && p.y < H + 40);
+  $('meter').style.width = Math.min(100, pucker * 140) + '%';
+  requestAnimationFrame(loop);
+}
+
+// 카메라 없이 테스트: 화면 누르기
+let testPt = null;
+function pt(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+cv.addEventListener('pointerdown', e => { testPt = pt(e); burst(testPt.x, testPt.y, 1); });
+cv.addEventListener('pointermove', e => { if (testPt) testPt = pt(e); });
+addEventListener('pointerup', () => testPt = null);
+
+// ---------- 사진 찍기 ----------
+$('snapBtn').onclick = () => {
+  const out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height;
+  out.getContext('2d').drawImage(cv, 0, 0);
+  const url = out.toDataURL('image/png');
+  $('resultImg').src = url; $('saveBtn').href = url; $('result').classList.add('show'); parts = []; glow = 0;
+};
+$('againBtn').onclick = () => $('result').classList.remove('show');
+
+$('go').onclick = async () => {
+  $('go').disabled = true; $('msg').textContent = 'turning on cam…';
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }, audio: false });
+    video.srcObject = stream; await video.play();
+    $('msg').textContent = 'loading face tracking…';
+    await loadModel();
+    $('start').classList.add('hide'); $('snapBtn').disabled = false;
+  } catch (e) {
+    console.error(e);
+    $('msg').textContent = 'cam unavailable. tap the screen to test the glitter.';
+    $('go').textContent = 'START ANYWAY'; $('go').disabled = false;
+    $('go').onclick = () => { $('start').classList.add('hide'); $('snapBtn').disabled = false; };
+  }
+};
+// ?demo : 카메라 없이 미리보기 (스크린샷용)
+if (new URLSearchParams(location.search).has('demo')) {
+  $('start').classList.add('hide'); $('snapBtn').disabled = false;
+  const go = () => { for (let i = 0; i < 4; i++) spawn(W * .5, H * .62, 1.6, 6); burst(W * .5, H * .62, 1.6); };
+  setTimeout(go, 300); setTimeout(() => { for (let i = 0; i < 3; i++) spawn(W * .5, H * .62, 1.6, 4); }, 700);
+}
+loop();
+</script>
+</body>
+</html>

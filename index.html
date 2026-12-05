@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>HysteriCam ✦ now online</title>
+<meta name="viewport" content="width=1200" />
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;700&family=Sniglet:wght@400;800&family=Pacifico&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Verdana, Tahoma, sans-serif; background: #d9a05b url("cams/assets/leopard.png") 0 0 / 420px 420px fixed; }
+  .side, .leoband { background: #d9a05b url("cams/assets/leopard.png") 0 0 / 420px 420px fixed; }
+  .page { margin: 0 auto; }
+  svg.defs { position: absolute; width: 0; height: 0; }
+  .page { position: relative; width: 1200px; padding: 0 0 40px; overflow: hidden;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.75) 0 1px, transparent 1.6px) 0 0 / 14px 14px,
+      radial-gradient(ellipse 60% 30% at 50% 18%, rgba(255,255,255,.6), transparent 70%),
+      linear-gradient(180deg, #ff8fd2 0%, #f7b6e3 35%, #f1c2ec 100%); }
+  .side { position: absolute; top: 0; bottom: 0; width: 34px; z-index: 1; }
+  .rhine { position: absolute; height: 14px; z-index: 3; background: radial-gradient(circle at 40% 35%, #fff 0 2px, #ffe2f4 3px, #ff4fb0 4.5px, #8a0a55 6px, transparent 6.5px) 0 0 / 14px 14px repeat-x; filter: drop-shadow(0 0 3px rgba(255,220,245,.95)); }
+  .inner { position: relative; z-index: 2; margin: 0 34px; }
+
+  .leoband { position: absolute; top: 0; left: 0; width: 1200px; height: 170px; z-index: 0; }
+  .logo { position: relative; text-align: center; padding-top: 34px; height: 190px; }
+  .logo .word { font: 116px/1 "Bagel Fat One", sans-serif; letter-spacing: 1px;
+    background: linear-gradient(180deg, #fff 0%, #ffd0ee 28%, #ff3fa4 52%, #a2178a 100%); -webkit-background-clip: text; color: transparent;
+    -webkit-text-stroke: 3px #3b0a3d; paint-order: stroke fill;
+    filter: drop-shadow(4px 4px 0 #fff) drop-shadow(-3px -3px 0 #fff) drop-shadow(0 0 18px rgba(255,255,255,.9)) drop-shadow(0 8px 10px rgba(80,0,70,.5)); }
+  .tail { position: absolute; left: 905px; top: 6px; }
+  .heart { position: absolute; width: 70px; height: 64px; }
+  .burst { position: absolute; width: 120px; height: 120px; clip-path: polygon(50% 0,61% 23%,85% 15%,77% 39%,100% 50%,77% 61%,85% 85%,61% 77%,50% 100%,39% 77%,15% 85%,23% 61%,0 50%,23% 39%,15% 15%,39% 23%); display: flex; align-items: center; justify-content: center; text-align: center; font: 19px/1 "Bagel Fat One"; }
+  .tagline { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 800 22px "Sniglet"; color: #fff; text-shadow: 2px 2px 0 #a2178a, 0 0 10px #ff4fb0; letter-spacing: 1px; }
+
+  .nav { position: relative; margin: 14px 16px 0; height: 48px; border-radius: 14px; background: linear-gradient(180deg, #2b2b2b, #050505 55%, #1a1a1a);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #ff4fb0, 0 6px 12px rgba(80,0,70,.4), inset 0 1px 0 rgba(255,255,255,.3);
+    display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; font: 700 15px Georgia, serif; }
+  .nav .sep { width: 20px; height: 11px; }
+  .nav .cur { color: #ff8fd0; text-shadow: 0 0 8px #ff4fb0; }
+  .ticker { margin: 14px 16px 0; height: 28px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px #a2178a; color: #a2178a; font: 700 12px Verdana; display: flex; align-items: center; padding-left: 14px; white-space: nowrap; overflow: hidden; gap: 10px; }
+  .ticker b { background: #ff2f9c; color: #fff; padding: 2px 8px; border-radius: 999px; }
+
+  .cols { display: grid; grid-template-columns: 158px 1fr 172px; gap: 14px; margin: 18px 16px 0; align-items: start; }
+  .panel { border-radius: 16px; padding: 12px; background: linear-gradient(180deg, #fff, #ffeefa 60%, #ffd6f1); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #e58ccd, 0 6px 14px rgba(80,0,70,.25); text-align: center; position: relative; }
+  .ptitle { font: 26px/1 "Bagel Fat One"; -webkit-text-stroke: 2px #8d1f86; paint-order: stroke fill; background: linear-gradient(180deg, #fff, #ffc2e8 55%, #e86fc0); -webkit-background-clip: text; color: transparent; filter: drop-shadow(2px 2px 0 #8d1f86); margin: 2px 0 10px; }
+
+  .orb { width: 40px; height: 40px; border-radius: 50%; position: relative; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font: 700 18px "Fredoka";
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c2), 0 4px 6px rgba(60,0,60,.35), inset 0 -6px 10px rgba(0,0,0,.25);
+    background: radial-gradient(circle at 50% 30%, var(--c1), var(--c2) 75%); text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .orb::before { content: ""; position: absolute; left: 22%; right: 22%; top: 4px; height: 38%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.05)); }
+  .chanlist { display: flex; flex-direction: column; gap: 11px; }
+  .chanlist div { display: flex; align-items: center; gap: 8px; text-align: left; font: 700 13px "Fredoka"; color: #8d1f86; }
+  .chanlist div.on { background: linear-gradient(90deg, #ff4fb0, #ff9ad6); color: #fff; border-radius: 999px; padding-right: 6px; box-shadow: 0 0 0 2px #fff, 0 0 10px #ff4fb0; text-shadow: 0 1px 1px #a2178a; }
+  .new { font: 700 9px Verdana; background: #ffe14a; color: #c4006f; padding: 1px 4px; border-radius: 4px; margin-left: auto; }
+
+  .hero { position: relative; height: 676px; border-radius: 18px; overflow: hidden;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 34px, rgba(255,255,255,.11) 34px 40px, rgba(255,255,255,0) 40px 64px),
+      radial-gradient(ellipse 50% 40% at 50% 10%, #e04fbf, transparent 70%),
+      linear-gradient(180deg, #8d1f86, #4d0c55);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ff4fb0, 0 10px 20px rgba(80,0,70,.4), inset 0 0 70px rgba(0,0,0,.4); }
+  .hero h1 { margin: 14px 0 0; text-align: center; color: #fff; font: 700 30px/1 "Fredoka"; text-shadow: 3px 3px 0 #4a0a4f, 0 0 20px rgba(255,150,220,.7); }
+  .hero .sub { text-align: center; color: #ffd6f0; font: 800 13px "Sniglet"; margin-top: 3px; text-shadow: 2px 2px 0 #4a0a4f; }
+  .tv { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); width: 644px; height: 506px; }
+  .tv .frame { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 3px #3b0a3d, 0 0 0 7px #ffd76a, 0 0 0 9px #3b0a3d, 0 0 30px rgba(255,215,106,.6), 0 10px 20px rgba(0,0,0,.5); }
+  .tv .screen { position: absolute; left: 16px; top: 14px; width: 612px; height: 432px; border-radius: 8px; background: #000; overflow: hidden; box-shadow: inset 0 0 0 2px #fff, inset 0 0 30px rgba(0,0,0,.6); }
+  .tv .glare { position: absolute; inset: 0 0 55% 0; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); }
+  .tv .ctrl { position: absolute; left: 16px; right: 16px; bottom: 10px; height: 42px; border-radius: 10px; background: linear-gradient(180deg, #e3b4f0, #7a2a8a); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 2px #3b0a3d; display: flex; align-items: center; gap: 8px; padding: 0 10px; }
+  .tv .ctrl b { height: 24px; border-radius: 12px; padding: 0 12px; font: 700 11px Verdana; color: #5a0d5e; display: flex; align-items: center; background: linear-gradient(180deg, #fff, #e8c8f2 50%, #d4a3e6 51%, #f4e1fb); box-shadow: 0 0 0 1px #5a0d5e; }
+  .tv .ctrl .rec { margin-left: auto; color: #fff; font: 700 11px Verdana; display: flex; gap: 6px; align-items: center; }
+  .tv .ctrl .rec i { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 10%, #ff2d6f 40%, #a0002f); box-shadow: 0 0 6px #ff2d6f; }
+  .face { position: absolute; inset: 0; background: radial-gradient(circle, #ffa6d8 38%, transparent 42%) 0 0 / 9px 9px; -webkit-mask: radial-gradient(ellipse 20% 38% at 50% 46%, #000 55%, rgba(0,0,0,.35) 75%, transparent 100%); }
+  .face2 { position: absolute; inset: 0; background: radial-gradient(circle, #b45ad6 30%, transparent 36%) 0 0 / 9px 9px; -webkit-mask: radial-gradient(ellipse 50% 55% at 50% 100%, #000 30%, transparent 70%); }
+  .spark { position: absolute; width: 20px; height: 20px; background: #fff; clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); filter: drop-shadow(0 0 5px #fff); }
+  .stamp { position: absolute; font-size: 34px; filter: drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff); }
+
+  .pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; color: #fff; font: 700 20px "Fredoka"; letter-spacing: .5px;
+    background: linear-gradient(180deg, #ffb6e2 0%, #ff4fb0 48%, #e0218f 52%, #ff63bd 100%);
+    border: 2px solid #fff; box-shadow: 0 0 0 2px #a2178a, 0 5px 10px rgba(60,0,60,.4), inset 0 -4px 8px rgba(120,0,80,.35); text-shadow: 0 1px 2px rgba(100,0,70,.6); position: relative; }
+  .pill::before { content: ""; position: absolute; left: 10%; right: 10%; top: 3px; height: 44%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.1)); }
+  .pill span { position: relative; }
+  .pill.lilac { background: linear-gradient(180deg, #f1d6ff 0%, #c98ae8 48%, #a95ed1 52%, #c98ae8 100%); box-shadow: 0 0 0 2px #6b2a8c, 0 4px 8px rgba(60,0,60,.35), inset 0 -4px 8px rgba(80,0,90,.3); }
+  .snap { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: 300px; height: 62px; font-size: 26px; }
+
+  .polaroid { background: #fff; padding: 8px 8px 30px; box-shadow: 0 4px 10px rgba(80,0,70,.35); transform: rotate(-4deg); margin: 4px 10px 8px; position: relative; }
+  .polaroid div { height: 130px; background: #2a0b33; position: relative; overflow: hidden; }
+  .polaroid p { position: absolute; left: 0; right: 0; bottom: 4px; margin: 0; font: 16px "Pacifico"; color: #ff2f9c; }
+  .poll { text-align: left; font: 12px Verdana; color: #8d1f86; line-height: 1.9; }
+  .poll i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #8d1f86; background: #fff; vertical-align: -1px; margin-right: 5px; }
+  .poll i.on { background: radial-gradient(circle, #ff2f9c 40%, #fff 45%); }
+
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 22px 16px 0; }
+  .card { position: relative; height: 250px; border-radius: 16px; padding: 14px; text-align: center; overflow: hidden;
+    background: linear-gradient(180deg, #fff 0%, #ffeefa 55%, #ffd6f1 100%); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #e58ccd, 0 6px 14px rgba(80,0,70,.25); }
+  .card .title { font: 40px/1 "Bagel Fat One"; -webkit-text-stroke: 2px #8d1f86; paint-order: stroke fill; background: linear-gradient(180deg, #fff, #ffc2e8 55%, #e86fc0); -webkit-background-clip: text; color: transparent; filter: drop-shadow(2px 3px 0 #8d1f86); margin-top: 2px; }
+  .card .title.s { font-size: 28px; }
+  .card p { margin: 8px 4px 10px; color: #8d1f86; font: italic 12px/1.45 Georgia, serif; }
+  .card .pill { width: 200px; height: 36px; font-size: 16px; position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); }
+  .strip { display: flex; gap: 6px; justify-content: center; margin: 10px 0; }
+  .strip div { width: 44px; height: 58px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px #e58ccd, 2px 2px 0 #e58ccd; padding: 3px; }
+  .strip div i { display: block; width: 100%; height: 100%; background: #2a0b33; border-radius: 2px; }
+  .code { margin: 8px 6px; height: 70px; border: 1px inset #ccc; background: #fff; font: 10px "Courier New"; color: #555; text-align: left; padding: 4px; line-height: 1.4; overflow: hidden; }
+  .razr { margin: 4px auto; width: 70px; height: 110px; border-radius: 10px; background: linear-gradient(90deg, #ff9ad6, #ff2f9c 40%, #ffc6e6 60%, #e0218f); box-shadow: 0 0 0 2px #fff, 0 4px 8px rgba(0,0,0,.3); position: relative; }
+  .razr::after { content: ""; position: absolute; left: 12px; right: 12px; top: 14px; height: 30px; background: #111; border-radius: 4px; box-shadow: inset 0 0 0 2px #888; }
+
+  .badges { display: flex; gap: 8px; justify-content: center; margin-top: 26px; }
+  .badges span { width: 88px; height: 31px; border: 1px solid #000; font: 700 9px Verdana; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.1; }
+  .foot { text-align: center; margin-top: 12px; color: #8d1f86; font: 11px Verdana; }
+  .counter { display: inline-flex; gap: 2px; margin: 0 6px; vertical-align: middle; }
+  .counter b { background: #111; color: #7dff6a; font: 12px "Courier New", monospace; padding: 2px 4px; border-radius: 2px; }
+  .glit { background: linear-gradient(90deg, #ff2f9c, #fff, #b45ad6, #fff, #7fd4ff); -webkit-background-clip: text; color: transparent; }
+
+  .welcome { position: absolute; left: 160px; right: 160px; top: 0; height: 36px; z-index: 6; border-radius: 0 0 22px 22px; display: flex; align-items: center; padding: 0 26px; gap: 10px; font: 700 14px "Trebuchet MS"; color: #fff;
+    background: linear-gradient(180deg, #ff5cb8, #d4147f 60%, #ff4fb0); box-shadow: 0 0 0 3px #ffc6e8, 0 4px 10px rgba(120,0,80,.35), inset 0 2px 0 rgba(255,255,255,.5); }
+  .welcome .y { color: #ffe14a; } .welcome .r { margin-left: auto; }
+  .logo { padding-top: 44px; }
+  .console { position: relative; margin: 20px 6px 0; padding: 22px 18px 150px; border-radius: 38px;
+    background: linear-gradient(180deg, #ff9ad6 0%, #e0268f 6%, #b8106f 60%, #9c0a5e 100%);
+    box-shadow: 0 0 0 4px #fff, 0 0 0 9px #ff6fc0, 0 0 0 12px #8a0a55, 0 18px 40px rgba(90,0,60,.45), inset 0 4px 0 rgba(255,255,255,.45), inset 0 -8px 20px rgba(60,0,40,.4); }
+  .console .cols { margin: 0; }
+  .close { position: absolute; right: -16px; top: -16px; width: 50px; height: 50px; border-radius: 50%; z-index: 4; background: radial-gradient(circle at 40% 30%, #fff, #ff8fd0 40%, #d4147f); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #8a0a55, 0 4px 8px rgba(0,0,0,.4); color: #fff; font: 700 26px Verdana; display: flex; align-items: center; justify-content: center; }
+  .console .panel { background: linear-gradient(180deg, #ff6fc0, #c8127a 30%, #9c0a5e); box-shadow: 0 0 0 2px #ffb3df, inset 0 3px 0 rgba(255,255,255,.45), 0 4px 10px rgba(60,0,40,.4); }
+  .console .ptitle { background: linear-gradient(180deg, #fff, #ffe0f3 50%, #ffb3df); -webkit-background-clip: text; -webkit-text-stroke: 2px #7a0049; filter: drop-shadow(2px 2px 0 #7a0049); }
+  .console .chanlist div { color: #fff; background: rgba(0,0,0,.18); border-radius: 999px; padding-right: 6px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  .console .chanlist div.on { background: linear-gradient(180deg, #fff3a8, #ffcf3a 50%, #ffae00 52%, #ffd24a); color: #a2005c; text-shadow: none; box-shadow: 0 0 0 2px #fff, 0 0 12px #ffe14a; }
+  .console .poll, .console .panel div[style*="Verdana"] { color: #fff !important; }
+  .console .tv { left: 50%; }
+  .console .poll i { background: #fff; }
+  .console .hero { box-shadow: 0 0 0 3px #ffb3df, 0 0 0 6px #7a0049, inset 0 0 70px rgba(0,0,0,.4); }
+  .vtabs { position: absolute; right: 6px; top: 120px; display: flex; flex-direction: column; gap: 10px; z-index: 3; }
+  .vtabs b { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(180deg, #ffc6e8, #ff6fc0 50%, #e0268f 52%, #ff8fd0); box-shadow: 0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.3); display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; }
+  .vtabs b.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ffe14a, 0 0 12px #fff; }
+  .dock { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 112px; border-radius: 18px 18px 30px 30px; background: linear-gradient(180deg, #d4147f, #8a0a55); box-shadow: inset 0 3px 0 rgba(255,255,255,.4), 0 0 0 2px #ffb3df; }
+  .dock .chat { position: absolute; left: 30px; top: 16px; font: italic 700 20px "Trebuchet MS"; color: #ffc6e8; }
+  .dock .input { position: absolute; left: 30px; top: 52px; width: 360px; height: 36px; border-radius: 18px; background: linear-gradient(180deg, #e9d3e2, #fff); box-shadow: inset 0 2px 4px rgba(0,0,0,.3); }
+  .dock .send { position: absolute; left: 402px; top: 52px; width: 90px; height: 36px; border-radius: 18px; background: linear-gradient(180deg, #ff8fd0, #b8106f); color: #ffc6e8; font: 700 15px "Trebuchet MS"; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #ff6fc0; }
+  .dock .online { position: absolute; left: 520px; top: 26px; width: 230px; height: 62px; border-radius: 14px; background: rgba(0,0,0,.25); box-shadow: inset 0 0 0 2px #ff6fc0; color: #fff; font: 700 14px/1.45 "Trebuchet MS"; text-align: center; padding-top: 8px; }
+  .hex { clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); display: flex; align-items: center; justify-content: center; position: absolute; }
+  .hexb { width: 58px; height: 52px; background: linear-gradient(180deg, #ffd0ec, #ff6fc0 50%, #d4147f 52%, #ff8fd0); font-size: 24px; }
+  .hexb::before { content: ""; position: absolute; inset: 3px; clip-path: inherit; background: linear-gradient(180deg, #ff9ad6, #c8127a 60%, #e0268f); }
+  .hexb span, .bighex span { position: relative; }
+  .bighex { width: 120px; height: 106px; background: linear-gradient(180deg, #ffe0f3, #ff8fd0 50%, #d4147f); right: 20px; top: -40px; font-size: 48px; }
+  .bighex::before { content: ""; position: absolute; inset: 5px; clip-path: inherit; background: radial-gradient(circle at 40% 30%, #ffc6e8, #e0268f 60%, #9c0a5e); }
+
+  /* live home */
+  .logo .word { position: relative; z-index: 2; }
+  .logo .tagline { z-index: 3; }
+  .logo .kissm { position: absolute; left: 818px; top: 46px; width: 150px; transform: rotate(-16deg); pointer-events: none; z-index: 1; filter: drop-shadow(0 2px 3px rgba(80,0,40,.35)); }
+  .snap.camsnap { width: 84px !important; height: 84px !important; border-radius: 50% !important; bottom: 10px !important; padding: 0; }
+  .snap.camsnap::before { left: 18%; right: 18%; top: 5px; height: 40%; }
+  .snap.camsnap span { display: flex; filter: drop-shadow(0 1px 2px rgba(100,0,70,.6)); }
+  .ticker { margin-top: 10px !important; }
+  html, body { height: 100%; overflow: hidden; }
+  .page { transform-origin: 0 0; position: absolute; }
+  .console .cols { grid-template-columns: 170px 1fr 172px; }
+  .hero { height: 626px; }
+  .snap { bottom: 16px; }
+  .tv { top: 80px; width: 700px; height: 452px; }
+  .tv .screen { width: 668px; height: 376px; }
+  .tv .screen iframe { position: absolute; left: 0; top: 0; width: 1028px; height: 578px; border: 0; transform: scale(.65); transform-origin: 0 0; background: #000; }
+  .tv .ctrl .chn { color: #fff; font: 700 12px Verdana; letter-spacing: 1px; text-shadow: 0 1px 2px #3b0a3d; margin-left: 6px; }
+  .chanlist.big { gap: 18px; }
+  .console .chanlist.big div { font: 400 14px/1.15 "Pacifico", cursive; padding: 4px 4px 6px 4px; gap: 6px; min-height: 58px; overflow: visible; white-space: nowrap; }
+  .chanlist.big .orb { width: 44px; height: 44px; font-size: 22px; font-family: "Fredoka"; }
+  .chanlist.big .new { position: absolute; right: -6px; top: -8px; margin: 0; }
+  .chanlist.big div { position: relative; }
+  .chanlist div { cursor: pointer; transition: transform .12s; }
+  .chanlist div:hover { transform: translateX(3px); }
+  .vtabs b, .tv .ctrl b, .snap { cursor: pointer; user-select: none; }
+  .snap:hover { filter: brightness(1.08); } .snap:active { transform: translateX(-50%) translateY(2px); }
+  .tv .ctrl b:active { transform: translateY(1px); }
+  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .screen .camon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: pointer; z-index: 2; }
+  .screen .camon .pill { width: 260px; height: 54px; font-size: 22px; }
+  .screen .camon small { color: #ffc6e8; font: 700 12px Verdana; letter-spacing: 1px; }
+  .screen .chname { position: absolute; left: 14px; bottom: 12px; z-index: 3; color: #fff; font: 700 13px Verdana; letter-spacing: 2px; text-shadow: 0 0 6px #ff4fb0, 1px 1px 0 #4a0a4f; }
+  .toast { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%) rotate(-4deg); z-index: 5; padding: 10px 26px; border-radius: 999px; background: #ffe14a; color: #e0218f; font: 22px "Bagel Fat One"; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+
+  .console .chanlist.big div { font-family: "Dancing Script", cursive !important; font-weight: 500 !important; font-size: 25px !important; }
+  .console .chanlist.big div.on { font-weight: 700 !important; }
+  .console .ptitle.chtitle { font: 700 34px/1 "Dancing Script", cursive; color: #fff; background: none; -webkit-background-clip: border-box; -webkit-text-stroke: 0;
+    filter: none; text-shadow: 0 0 8px #ff4fb0, 0 0 16px rgba(255,120,200,.8), 1px 2px 0 #7a0049; margin: 0 0 12px; }
+  /* channel list: C안 (no icon), light pink + glitter when picked */
+  .chanlist.big .orb { display: none !important; }
+  .console .chanlist.big div { font-size: 22px !important; min-height: 54px !important; justify-content: center; padding: 4px 8px 9px !important; overflow: visible !important; }
+  .console .chanlist.big { overflow: visible; }
+  .console .chanlist.big div .new { z-index: 3; }
+  .console .chanlist.big div.on { background: linear-gradient(180deg, #fff4fa, #ffd3ec 50%, #ffbfe3 52%, #ffe0f2) !important; color: #b0127a !important;
+    box-shadow: 0 0 0 2px #fff, 0 0 14px #ffc6e8, 0 0 26px rgba(255,180,225,.8) !important; }
+  .console .chanlist.big div.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.85) 45%, transparent 60%) -150% 0 / 250% 100% no-repeat; animation: sheen 2.2s ease-in-out infinite; }
+  @keyframes sheen { 0% { background-position: 150% 0; } 60%, 100% { background-position: -150% 0; } }
+  .chanlist .sp { position: absolute; width: 12px; height: 12px; background: #fff; pointer-events: none; z-index: 2;
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); filter: drop-shadow(0 0 2px #ff2f9c) drop-shadow(0 0 5px #ff4fb0);
+    animation: twk 1.1s ease-in-out infinite; opacity: 0; }
+  .chanlist .sp.d { width: 5px; height: 5px; border-radius: 50%; clip-path: none; background: #ff4fb0; }
+  .chanlist .sp.p { background: #ff8fd0; }
+  @keyframes twk { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+  /* compact bottom (chat dock + badges) so the whole site fits bigger */
+  .page { padding-bottom: 12px !important; }
+  .console { padding-bottom: 92px !important; }
+  .dock { height: 62px !important; bottom: 14px !important; }
+  .dock .chat { top: 50% !important; transform: translateY(-50%); font-size: 16px !important; left: 24px !important; }
+  .dock .input { left: 158px !important; top: 13px !important; width: 290px !important; height: 36px !important; }
+  .dock .send { left: 458px !important; top: 13px !important; width: 76px !important; height: 36px !important; font-size: 14px !important; }
+  .dock .online { left: 552px !important; top: 11px !important; width: 210px !important; height: 40px !important; padding-top: 3px !important; font-size: 11.5px !important; line-height: 1.4 !important; }
+  .dock .hexb { transform: scale(.68); }
+  .dock .bighex { transform: scale(.72); top: -36px !important; right: 14px !important; }
+  .badges { margin-top: 10px !important; } .badges span { height: 26px !important; }
+  .foot { margin-top: 6px !important; }
+</style>
+</head>
+<body class="day">
+<svg class="defs"><defs>
+  <pattern id="leo" width="280" height="280" patternUnits="userSpaceOnUse"><image href="cams/assets/leopard.png" width="280" height="280" preserveAspectRatio="xMidYMid slice"/></pattern>
+  <pattern id="pleo" width="96" height="84" patternUnits="userSpaceOnUse">
+    <rect width="96" height="84" fill="#ff9ad6"/>
+    <g fill="#ff4fb0"><ellipse cx="22" cy="20" rx="9" ry="7"/><ellipse cx="70" cy="16" rx="8" ry="7"/><ellipse cx="48" cy="52" rx="10" ry="8"/><ellipse cx="12" cy="66" rx="8" ry="6"/><ellipse cx="84" cy="62" rx="8" ry="7"/></g>
+    <g fill="none" stroke="#2a0520" stroke-width="5" stroke-linecap="round" stroke-dasharray="11 7"><ellipse cx="22" cy="20" rx="12" ry="10"/><ellipse cx="70" cy="16" rx="11" ry="10"/><ellipse cx="48" cy="52" rx="13" ry="11"/><ellipse cx="12" cy="66" rx="11" ry="9"/><ellipse cx="84" cy="62" rx="11" ry="10"/></g>
+    <g fill="#2a0520"><circle cx="44" cy="12" r="3"/><circle cx="90" cy="36" r="2.5"/><circle cx="30" cy="40" r="2.5"/><circle cx="66" cy="78" r="3"/></g>
+  </pattern>
+  <linearGradient id="chromeh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d8d2ea"/><stop offset=".5" stop-color="#7a7196"/><stop offset=".56" stop-color="#f6f3ff"/><stop offset="1" stop-color="#b9b2d0"/></linearGradient>
+</defs></svg>
+
+<div class="page">
+  <div class="welcome">Welcome <span class="y">shawty_1337</span> | not you? | sign out <span class="r">✦ Hysteric Bucks <span class="y">✦ 295</span></span></div>
+  <svg class="side" style="left:0" width="34" height="1600"></svg>
+  <svg class="side" style="right:0" width="34" height="1600"></svg>
+  <div class="rhine" style="left:34px;width:14px;top:0;bottom:0;background-repeat:repeat-y"></div>
+  <div class="rhine" style="right:34px;width:14px;top:0;bottom:0;background-repeat:repeat-y"></div>
+
+  <svg class="leoband" viewBox="0 0 1200 170" preserveAspectRatio="none">
+    
+    <path d="M0 104 C 200 70, 380 134, 600 112 S 1000 70, 1200 108 L1200 170 L0 170 Z" fill="#fff"/>
+    <path d="M0 112 C 200 78, 380 142, 600 120 S 1000 78, 1200 116 L1200 170 L0 170 Z" fill="#ff8fd2"/>
+  </svg>
+
+  <div class="inner">
+    <div class="logo">
+      <svg class="heart" style="left:120px;top:60px;transform:rotate(-16deg)" viewBox="0 0 70 64"><path d="M35 60 C 10 42, 2 28, 4 16 C 7 2, 26 -2, 35 14 C 44 -2, 63 2, 66 16 C 68 28, 60 42, 35 60Z" fill="url(#chromeh)" stroke="#3b0a3d" stroke-width="3"/><path d="M14 14 C 18 8, 24 8, 27 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <svg class="heart" style="left:950px;top:96px;width:52px;height:48px;transform:rotate(14deg)" viewBox="0 0 70 64"><path d="M35 60 C 10 42, 2 28, 4 16 C 7 2, 26 -2, 35 14 C 44 -2, 63 2, 66 16 C 68 28, 60 42, 35 60Z" fill="url(#chromeh)" stroke="#3b0a3d" stroke-width="3"/></svg>
+      <span class="word">HysteriCam</span>
+      <img class="kissm" src="cams/assets/kiss_mark.png" alt="" />
+      <svg class="tail" width="130" height="96" viewBox="0 0 120 90"><path d="M8 80 C 40 70, 70 40, 60 18 C 52 2, 26 10, 36 26 C 44 38, 80 30, 110 8" fill="none" stroke="#3b0a3d" stroke-width="11" stroke-linecap="round"/><path d="M8 80 C 40 70, 70 40, 60 18 C 52 2, 26 10, 36 26 C 44 38, 80 30, 110 8" fill="none" stroke="#ff4fb0" stroke-width="6" stroke-linecap="round"/></svg>
+      <div class="burst" style="left:10px;top:30px;background:#ffe14a;color:#e0218f;transform:rotate(-14deg)">NEW!!<br>v2.0</div>
+      <div class="tagline">✦ Cute but Dangerous ✦ the #1 webcam 4 shawtys ✦</div>
+    </div>
+
+    <div class="rhine" style="position:relative;margin:0 16px"></div>
+    <div class="ticker"><b>HOT!!</b>★ Mugshot channel just dropped ★ the paparazzi are waiting 4 u ★ get ur Glitter Kiss ★ 1,337 shawtys online now ★ Tell all ur friends ★ xoxo ★ <b>NEW</b> Mugshot ★</div>
+
+    <div class="console"><div class="close">✕</div>
+    <div class="cols">
+      <div class="panel">
+        <div class="ptitle chtitle">Channels</div>
+        <div class="chanlist big" id="chans">
+          <div class="on"><span class="orb" style="--c1:#ffb6e2;--c2:#e0218f">✦</span>Glitter Kiss</div>
+          <div><span class="orb" style="--c1:#fff6c2;--c2:#c99a1a">✺</span>Paparazzi</div>
+          <div><span class="orb" style="--c1:#eee;--c2:#555">▦</span>Mugshot<span class="new">NEW</span></div>
+        </div>
+        <div style="margin-top:14px;font:700 11px Verdana;color:#8d1f86"><span class="glit" style="font-size:14px">♡ more soon ♡</span></div>
+      </div>
+
+      <div class="hero">
+        <h1>Meet your Hysteric Self!</h1>
+        <div class="sub">Half Girl – Half Glitter – All Drama</div>
+        <div class="rhine" style="left:12px;right:12px;top:62px"></div>
+        
+        <div class="tv">
+          <div class="frame"><svg width="700" height="452"><rect width="700" height="452" fill="url(#leo)"/></svg></div>
+          <div class="screen">
+            <iframe id="camFrame" allow="camera *; microphone *; autoplay *" title="cam"></iframe>
+          </div>
+          <div class="ctrl"><b id="prevCh">◀ CHANNEL</b><b id="nextCh">CHANNEL ▶</b><span class="chn" id="chName"></span><span class="rec"><i></i>LIVE CAM</span></div>
+        </div>
+        <div class="burst" style="left:6px;top:528px;background:#ff2f9c;color:#fff;width:92px;height:92px;font-size:15px;transform:rotate(12deg)">ONLY<br>ON<br>CAM!</div>
+        <div class="stamp" style="right:4px;top:60px;font-size:40px;transform:rotate(16deg)">💋</div>
+        <div class="pill snap camsnap" id="snapNow" title="snap" aria-label="snap"><span><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="rgba(255,255,255,.15)"/><circle cx="12" cy="13" r="3.6"/></svg></span></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="panel">
+          <div class="ptitle" style="font-size:20px">Shawty of the Week</div>
+          <div class="polaroid"><div><div class="face" style="-webkit-mask:radial-gradient(ellipse 34% 40% at 50% 45%, #000 55%, transparent 100%)"></div></div><p>xX_lola_Xx</p></div>
+        </div>
+        <div class="panel">
+          <div class="ptitle" style="font-size:20px">HOT or NOT?</div>
+          <div class="poll"><i class="on"></i>so hot omg<br><i></i>hot<br><i></i>dangerously hot<br><i></i>i'm calling the cops</div>
+          <div class="pill lilac" style="width:120px;height:30px;font-size:14px;margin-top:8px"><span>VOTE!</span></div>
+        </div>
+        <div class="panel" style="padding:10px">
+          <div style="font:700 12px Verdana;color:#8d1f86"><span style="color:#2fae1a">●</span> 1,337 shawtys online</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="chat">Shawty Chat ♡</div><div class="input"></div><div class="send">send</div>
+      <div class="online">1,337 shawtys online<br><span style="color:#ffc6e8">3 bffs online</span></div>
+      <div class="hex hexb" style="left:800px;top:5px"><span>📱</span></div>
+      <div class="hex hexb" style="left:845px;top:22px"><span>🎮</span></div>
+      <div class="hex hexb" style="left:845px;top:-12px"><span>👗</span></div>
+      <div class="hex hexb" style="left:890px;top:5px"><span>🏠</span></div>
+      <div class="hex bighex"><span>📸</span></div>
+    </div>
+    </div>
+    <div class="badges">
+      <span style="background:#ff4fb0;color:#fff">HYSTERICAM<br>♡ 4 EVER</span>
+      <span style="background:#111;color:#7dff6a">BEST VIEWED<br>1024×768</span>
+      <span style="background:#fff;color:#c4006f">made w/ ♡<br>&amp; glitter</span>
+      <span style="background:#ffe14a;color:#e0218f">SIGN MY<br>GUESTBOOK</span>
+      <span style="background:#7fd4ff;color:#0645ad">SHAWTY<br>WEBRING ▶</span>
+    </div>
+    <div class="foot">© 2008 HysteriCam ✦ You are visitor <span class="counter"><b>0</b><b>0</b><b>1</b><b>3</b><b>3</b><b>7</b></span> ✦ Privacy ✦ Parents ✦ Report Drama</div>
+  </div>
+</div>
+<script>
+const CH = [
+  { name: 'Glitter Kiss', icon: '✦', url: 'cams/glitterkiss.html' },
+  { name: 'Paparazzi',    icon: '✺', url: 'cams/paparazzi.html' },
+  { name: 'Mugshot',      icon: '▦', url: 'cams/mugshot.html' },
+];
+const $ = id => document.getElementById(id);
+const rows = [...$('chans').children];
+let cur = 0;
+function pick(i) {
+  cur = (i + CH.length) % CH.length;
+  rows.forEach((r, k) => { r.classList.toggle('on', k === cur); r.querySelectorAll('.sp').forEach(e => e.remove()); });
+  for (let n = 0; n < 14; n++) { const e = document.createElement('i'); e.className = 'sp' + (n % 3 === 2 ? ' d' : n % 3 === 1 ? ' p' : '');
+    const z = n % 3 === 2 ? 5 : 7 + Math.random() * 9; if (n % 3 !== 2) { e.style.width = e.style.height = z + 'px'; }
+    e.style.left = (4 + Math.random() * 88) + '%'; e.style.top = (8 + Math.random() * 78) + '%';
+    e.style.animationDelay = (Math.random() * 1.1).toFixed(2) + 's'; e.style.animationDuration = (0.8 + Math.random() * 0.8).toFixed(2) + 's'; rows[cur].appendChild(e); }
+  $('chName').textContent = 'CH ' + String(cur + 1).padStart(2, '0') + ' ✦ ' + CH[cur].name.toUpperCase();
+  $('camFrame').src = CH[cur].url + '?embed';
+}
+rows.forEach((r, i) => r.onclick = () => pick(i));
+$('prevCh').onclick = () => pick(cur - 1);
+$('nextCh').onclick = () => pick(cur + 1);
+$('snapNow').onclick = () => $('camFrame').contentWindow.postMessage('snap', '*');
+// 스페이스바는 화면 안 캠으로 넘겨줌 (글리터키스: 수동 반짝이)
+addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('camFrame').contentWindow.postMessage('hc-space', '*'); } });
+
+// 카메라는 홈에서 한 번만 켜고, 화면 안 캠에 영상을 넘겨준다
+let camStream = null, camVid = null, camAsk = null;
+function getCam() {
+  if (!camAsk) camAsk = navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }, audio: false })
+    .then(async st => { camStream = st; camVid = document.createElement('video'); camVid.muted = true; camVid.playsInline = true; camVid.srcObject = st; await camVid.play(); pump(); return st; })
+    .catch(err => { camAsk = null; throw err; });
+  return camAsk;
+}
+let sending = false;
+function pump() {
+  requestAnimationFrame(pump);
+  if (sending || !camVid || camVid.readyState < 2) return;
+  const w = $('camFrame').contentWindow; if (!w) return;
+  sending = true;
+  createImageBitmap(camVid).then(bm => { w.postMessage({ hcFrame: bm }, '*', [bm]); }).catch(() => {}).finally(() => { sending = false; });
+}
+addEventListener('message', e => {
+  if (e.data !== 'hc-needcam') return;
+  getCam().catch(err => e.source.postMessage({ hcErr: String(err && err.name || err) }, '*'));
+});
+$('camFrame').addEventListener('load', () => { if (camStream) setTimeout(() => $('camFrame').contentWindow.postMessage('hc-autostart', '*'), 300); });
+pick(0);
+
+// 창 크기에 맞춰 사이트 전체를 줄여서 스크롤 없이 한 화면에
+function fit() {
+  const pg = document.querySelector('.page'); pg.style.transform = 'none';
+  const h = pg.offsetHeight, sc = Math.min(innerWidth / 1200, innerHeight / h);
+  pg.style.transform = `scale(${sc})`; pg.style.left = Math.max(0, (innerWidth - 1200 * sc) / 2) + 'px'; pg.style.top = Math.max(0, (innerHeight - h * sc) / 2) + 'px';
+}
+addEventListener('resize', fit); addEventListener('load', fit); fit();
+</script>
+</body>
+</html>
